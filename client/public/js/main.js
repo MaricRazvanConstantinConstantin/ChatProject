@@ -15,12 +15,13 @@ import { ThemeSwitcher } from './views/components/ThemeSwitcher.js';
 const bus = new EventBus();
 const appState = new AppStateModel(bus);
 const themeService = new ThemeService(bus);
+const serverURL = 'http://localhost:4000';
 
 const api = new ApiClient({
-  baseUrl: 'http://localhost:4000',
+  baseUrl: serverURL,
   getActiveUserId: () => appState.getActiveUserId(),
 });
-const socket = new SocketClient({ bus, url: 'http://localhost:4000' });
+const socket = new SocketClient({ bus, url: serverURL });
 
 const usersModel = new UsersModel({ bus, api });
 const conversationsModel = new ConversationsModel({ bus, api, appState });
